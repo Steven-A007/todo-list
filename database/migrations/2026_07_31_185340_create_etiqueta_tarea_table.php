@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('etiqueta_tarea', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('tarea_id')->constrained('tareas')->onDelete('cascade');
+            $table->foreignId('etiqueta_id')->constrained('etiquetas')->onDelete('cascade');
             $table->timestamps();
         });
     }
